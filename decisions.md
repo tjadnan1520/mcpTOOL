@@ -109,10 +109,12 @@ Coding agent: **Claude Code (Claude Sonnet 5.5)**.
 
 | What I asked the agent for | What I checked first | What I checked after |
 |----------------------------|----------------------|----------------------|
-| Read README and list steps | My card (python -m scenario 1520) | Step list against marks table |
-| Test all combinations | Tokenizer output, retriever results | All 6 test cases: nightly passes, Bangla works, Banglish broken, personal found, token OK, security works |
-| Understand Banglish problem | porikkha vs পরীক্ষা token mismatch | Token overlap = 0, mapping dictionary needed |
-| Analyze tool structure options | Nightly script requirement | All options preserve nightly, Option A best |
-| Calculate token budget | 500 token limit vs k values | k=5 safe (~455 tokens), k=10 exceeds |
-| Redesign server.py | Starter problems: vague docs, get_all_notices, user_role input, delete tool | search_notices + list_notices + get_notice |
-| Audit community/ (reading only, not running) | v1.0 vs v1.1 diff, changelog | Every row has file and line |
+| Explore the project structure and explain how everything works | Read README.md tasks table and marks breakdown | Verified folder structure matches assignment requirements |
+| Inspect the Bangla search implementation before design decisions | Ran tokenizer on "পরীক্ষা" vs "porikkha" | Confirmed token overlap = 0, Banglish broken |
+| Verify the Banglish retrieval problem with actual tests | Tested 4 queries: Bangla, Banglish, mixed, English | Bangla→5 results, Banglish→0 results, English→works |
+| Check Assignment 5 requirements — explicit vs interpretation | Read README rules 1-6 carefully | Separated mandatory rules from open design choices |
+| What decisions do I need to make for Roll 1520? | Listed 7 decision categories from card constraints | Prioritized: tool list first, then Banglish method |
+| ja ja combination hoite pare best decision er jonno sob test kore final decision ta nao | Tested all tool structures, Banglish methods, token budgets | k=5 safe (~455 tokens), k=10 exceeds; mapping dictionary best |
+| you are doing it on the very wrong way — follow Roll 1514 style | Read Tanvir's (1514) and Mahfuj's (1505) decisions.md | Rewrote in exact same format: options/choice/cost/change |
+| do the same checks like this, fix the codes asked as per the assignment | Compared starter server.py problems vs my card needs | Implemented 3 tools, removed junk tool, fixed security |
+| decision.md te ki sob perfectly likha? validate koro | Checked against README rules 1-6 and marks table | Found agent log format wrong, fixed to show my questions |
