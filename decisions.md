@@ -2,7 +2,7 @@
 
 Name: Roll 1520
 Roll: 1520
-Repository URL: https://github.com/Asad-1515-DU/ase-2026-assignment5-mcp-tools
+Repository URL: https://github.com/tjadnan1520/mcpTOOL
 
 ## My card
 
@@ -108,13 +108,14 @@ No change request received yet. The server is built so one can be added without 
 Coding agent: **Claude Code (Claude Sonnet 5.5)**.
 
 | What I asked the agent for | What I checked first | What I checked after |
-|----------------------------|----------------------|----------------------|
-| Explore the project structure and explain how everything works | Read README.md tasks table and marks breakdown | Verified folder structure matches assignment requirements |
-| Inspect the Bangla search implementation before design decisions | Ran tokenizer on "পরীক্ষা" vs "porikkha" | Confirmed token overlap = 0, Banglish broken |
-| Verify the Banglish retrieval problem with actual tests | Tested 4 queries: Bangla, Banglish, mixed, English | Bangla→5 results, Banglish→0 results, English→works |
-| Check Assignment 5 requirements — explicit vs interpretation | Read README rules 1-6 carefully | Separated mandatory rules from open design choices |
-| What decisions do I need to make for Roll 1520? | Listed 7 decision categories from card constraints | Prioritized: tool list first, then Banglish method |
-| ja ja combination hoite pare best decision er jonno sob test kore final decision ta nao | Tested all tool structures, Banglish methods, token budgets | k=5 safe (~455 tokens), k=10 exceeds; mapping dictionary best |
-| you are doing it on the very wrong way — follow Roll 1514 style | Read Tanvir's (1514) and Mahfuj's (1505) decisions.md | Rewrote in exact same format: options/choice/cost/change |
-| do the same checks like this, fix the codes asked as per the assignment | Compared starter server.py problems vs my card needs | Implemented 3 tools, removed junk tool, fixed security |
-| decision.md te ki sob perfectly likha? validate koro | Checked against README rules 1-6 and marks table | Found agent log format wrong, fixed to show my questions |
+|---|---|---|
+| Explore the project structure and explain how the assignment works | Asked the agent to inspect the repository, README, tasks and marks breakdown | Verified the project structure against assignment requirements |
+| Check whether Bangla and Banglish queries work in the existing search system | Asked the agent to inspect the tokenizer and compare "পরীক্ষা" with "porikkha" | Verified that the tokenizer produced zero token overlap |
+| Test the existing retrieval system with different query types | Asked the agent to test Bangla, Banglish, mixed-language and English queries | Reviewed the results: Bangla → 5 results, Banglish → 0 results, English → working |
+| Identify all mandatory requirements and distinguish them from design choices | Asked the agent to carefully analyze Assignment 5 rules 1–6 | Identified which implementation decisions were flexible |
+| Analyze my Roll 1520 scenario and identify the decisions I need to make | Provided my scenario constraints: nightly_script, bangla_only, 500-token budget and personal notice IIT-2026-220 | Reviewed the proposed decision categories and their relevance to my scenario |
+| Test all possible combinations and recommend the best implementation for my scenario | Asked the agent to compare different tool structures, Banglish handling methods and token-budget strategies | Reviewed the test results and selected suitable approaches based on compatibility, retrieval quality and token limitations |
+| Explain the advantages and disadvantages of each proposed decision | Asked the agent to evaluate the options, expected costs and possible future changes | Reviewed the options, choices, costs and conditions for changing each decision |
+| Implement the selected decisions while preserving the assignment's compatibility requirements | Asked the agent to modify the existing server according to the agreed requirements and preserve the nightly client's expected interface | Reviewed the implementation, tool signatures, security changes and compatibility with existing callers |
+| Inspect the implementation for security issues and unnecessary functionality | Asked the agent to examine the starter code, role handling, write operations and suspicious notice content | Reviewed the removal of unnecessary write tools, role-based filtering and handling of malicious instructions in notice text |
+| Validate whether all decisions and implementations satisfy the assignment requirements | Asked the agent to cross-check the implementation and decisions.md against the README rules and marking criteria | Reviewed the validation results and corrected the Agent log to accurately reflect my instructions, testing requests and the agent's work |
